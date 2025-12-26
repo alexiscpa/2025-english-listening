@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>職場英語聽力練習 | Daily English Listening</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📚 職場英語聽力練習</h1>
+            <p class="subtitle">Daily English Listening for Professionals</p>
+        </header>
+
+        <!-- Statistics Panel -->
+        <section class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="monthCompletion">0/0</div>
+                    <div class="stat-label">本月完成</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="streak">0</div>
+                    <div class="stat-label">連續天數</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalRate">0%</div>
+                    <div class="stat-label">總完成率</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Today's Lesson -->
+        <section class="today-lesson">
+            <div class="lesson-header">
+                <h2>📅 今日對話</h2>
+                <div class="lesson-date" id="todayDate"></div>
+            </div>
+
+            <div class="lesson-topic">
+                <h3 id="topicTitle">Loading...</h3>
+                <p class="topic-description" id="topicDescription">Loading description...</p>
+            </div>
+
+            <!-- Audio Player -->
+            <div class="audio-player">
+                <div class="audio-controls">
+                    <button class="btn-control" id="playBtn">
+                        <span class="icon">▶️</span>
+                        <span class="text">播放</span>
+                    </button>
+                    <button class="btn-control" id="pauseBtn" style="display: none;">
+                        <span class="icon">⏸️</span>
+                        <span class="text">暫停</span>
+                    </button>
+                    <button class="btn-control" id="stopBtn">
+                        <span class="icon">⏹️</span>
+                        <span class="text">停止</span>
+                    </button>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="currentTime">00:00</span>
+                        <span id="duration">15:00</span>
+                    </div>
+                </div>
+
+                <div class="audio-options">
+                    <label class="speed-control">
+                        <span>語速:</span>
+                        <select id="speedControl">
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                        </select>
+                    </label>
+                    <button class="btn-toggle" id="toggleTranscript">顯示文字稿</button>
+                </div>
+            </div>
+
+            <!-- Transcript -->
+            <div class="transcript" id="transcript" style="display: none;">
+                <h4>📝 對話文字稿</h4>
+                <div class="transcript-content" id="transcriptContent">
+                    Loading...
+                </div>
+            </div>
+
+            <!-- Complete Button -->
+            <div class="complete-section">
+                <button class="btn-complete" id="completeBtn">
+                    ✅ 標記為完成
+                </button>
+                <p class="complete-hint" id="completeHint">完成今天15分鐘的聽力練習後點擊此按鈕</p>
+            </div>
+        </section>
+
+        <!-- Calendar View -->
+        <section class="calendar-section">
+            <div class="calendar-header">
+                <button class="btn-nav" id="prevMonth">◀</button>
+                <h2 id="calendarTitle">2025年1月</h2>
+                <button class="btn-nav" id="nextMonth">▶</button>
+            </div>
+            <div class="calendar-grid" id="calendar"></div>
+            <div class="calendar-legend">
+                <span class="legend-item">
+                    <span class="legend-color completed"></span>
+                    已完成
+                </span>
+                <span class="legend-item">
+                    <span class="legend-color today"></span>
+                    今天
+                </span>
+                <span class="legend-item">
+                    <span class="legend-color incomplete"></span>
+                    未完成
+                </span>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>💡 每天15分鐘，提升職場英語溝通力</p>
+            <p class="footer-small">所有數據儲存於您的瀏覽器本地，不會上傳至任何伺服器</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
