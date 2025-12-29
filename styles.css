@@ -390,33 +390,38 @@ body {
 /* Calendar Section */
 .calendar-section {
     background: var(--card-bg);
-    padding: 30px;
-    border-radius: 16px;
+    padding: 20px;
+    border-radius: 12px;
     box-shadow: var(--shadow-lg);
     margin-bottom: 20px;
+    max-width: 550px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .calendar-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .calendar-header h2 {
     color: var(--primary-color);
-    font-size: 1.5rem;
+    font-size: 1.15rem;
 }
 
 .btn-nav {
     background: var(--primary-color);
     color: white;
     border: none;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     cursor: pointer;
-    font-size: 1rem;
+    font-size: 0.9rem;
     transition: all 0.2s;
     display: flex;
     align-items: center;
@@ -432,21 +437,24 @@ body {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+    width: 100%;
 }
 
 .calendar-day {
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
+    border-radius: 6px;
     font-size: 0.9rem;
     font-weight: 500;
     cursor: default;
     transition: all 0.2s;
     position: relative;
+    padding: 8px;
+    box-sizing: border-box;
 }
 
 .calendar-day.header {
@@ -454,6 +462,7 @@ body {
     color: var(--text-secondary);
     font-weight: 600;
     font-size: 0.8rem;
+    padding: 4px;
 }
 
 .calendar-day.empty {
@@ -476,39 +485,40 @@ body {
     content: '✓';
     position: absolute;
     bottom: 4px;
+    right: 4px;
     font-size: 0.7rem;
 }
 
 .calendar-day.today {
-    border: 3px solid var(--warning-color);
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    border: 2px solid var(--warning-color);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
     font-weight: 700;
 }
 
 .calendar-day.today.completed {
-    border: 3px solid var(--warning-color);
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    border: 2px solid var(--warning-color);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
 }
 
 .calendar-legend {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
 .legend-item {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.875rem;
+    gap: 6px;
+    font-size: 0.75rem;
     color: var(--text-secondary);
 }
 
 .legend-color {
-    width: 20px;
-    height: 20px;
-    border-radius: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
 }
 
 .legend-color.completed {
@@ -558,9 +568,24 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .today-lesson,
-    .calendar-section {
+    .today-lesson {
         padding: 20px;
+    }
+
+    .calendar-section {
+        padding: 15px;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .calendar-grid {
+        gap: 6px;
+    }
+
+    .calendar-day {
+        font-size: 0.85rem;
+        padding: 6px;
     }
 
     .lesson-header {
@@ -585,22 +610,38 @@ body {
         width: 100%;
     }
 
-    .calendar-day {
-        font-size: 0.8rem;
-    }
-
     .stat-value {
         font-size: 1.5rem;
     }
 }
 
 @media (max-width: 480px) {
+    .calendar-section {
+        max-width: 100%;
+        padding: 12px;
+    }
+
     .calendar-grid {
-        gap: 4px;
+        gap: 5px;
     }
 
     .calendar-day {
         font-size: 0.75rem;
+        padding: 4px;
+    }
+
+    .calendar-day.header {
+        font-size: 0.7rem;
+    }
+
+    .calendar-header h2 {
+        font-size: 1rem;
+    }
+
+    .btn-nav {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
     }
 
     .header {
